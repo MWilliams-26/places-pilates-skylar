@@ -1,0 +1,10 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Private review link for the coming-soon page, on workers.dev only.
+  // No routes on purpose: this config can never attach placespilates.com.
+  //   npx wrangler deploy --config wrangler.preview.jsonc
+  "name": "places-pilates-coming-soon-preview",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" },
+  "workers_dev": true
+}

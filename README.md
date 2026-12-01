@@ -29,3 +29,15 @@ npx wrangler versions upload   # preview URL, does not change production
 - `src/pages/`: Home, About, Classes, Book (Schedule), Pricing, Studio (visiting and instructor rentals), Community, Contact
 - `src/styles/`: brand tokens (`theme.css`) and site styles (`site.css`)
 - Engineering components (form fields, radio cards, chips, accordion, header with mobile menu, skip link) come from the pinned `@mwilliams/ui` package in `vendor/`
+
+## Coming-soon page (placespilates.com)
+
+`coming-soon/` is the only thing served at placespilates.com: a single static page, deployed as its own Worker (`places-pilates-coming-soon`). The website concept above stays off the domain until Skylar approves it.
+
+```sh
+cd coming-soon
+npx wrangler deploy --config wrangler.preview.jsonc   # private review link on workers.dev, no domain
+npx wrangler deploy                                    # live: attaches placespilates.com and www.placespilates.com
+```
+
+www.placespilates.com redirects to placespilates.com through a Redirect Rule on the zone.

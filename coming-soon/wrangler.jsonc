@@ -1,0 +1,14 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // The public holding page at placespilates.com. Deliberately separate from the
+  // website concept in the project root, which must not go live until Skylar approves it.
+  "name": "places-pilates-coming-soon",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public" },
+  // Custom domains: Cloudflare creates the DNS records and certificates on deploy.
+  // www redirects to the apex with a zone Redirect Rule.
+  "routes": [
+    { "pattern": "placespilates.com", "custom_domain": true },
+    { "pattern": "www.placespilates.com", "custom_domain": true }
+  ]
+}
