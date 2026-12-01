@@ -1,7 +1,7 @@
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
-import { handleAcuity } from './server/acuity';
+import { handleAcuity } from './server/acuity.ts';
 
 /** Serves /api/acuity/* in dev the same way the Cloudflare Worker does in production. */
 const acuityDevProxy: Plugin = {
@@ -17,4 +17,8 @@ const acuityDevProxy: Plugin = {
   },
 };
 
-export default defineConfig({ plugins: [react(), tailwindcss(), acuityDevProxy] });
+export default defineConfig({
+  plugins: [react(), tailwindcss(), acuityDevProxy],
+  // Own port so it never shares 5173 with other local Vite projects; fail instead of silently colliding.
+  server: { port: 5174, strictPort: true },
+});
