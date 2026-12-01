@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "places-pilates",
+  "name": "places-pilates-skylar",
   "compatibility_date": "2026-11-01",
   // The worker only answers /api/acuity/* (booking data); everything else is the static site.
   "main": "server/worker.ts",

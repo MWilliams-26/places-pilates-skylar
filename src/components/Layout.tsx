@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { links, nav } from '../content';
+import { contactHref, links, nav } from '../content';
 import { Monogram, Star, Wordmark } from './Brand';
 import { Newspaper } from './Collage';
 import { useOpenSlots } from './LiveBooking';
@@ -80,10 +80,7 @@ export function Footer() {
             </a>
           </li>
           <li>
-            <a href={`mailto:${links.email}`}>Email</a>
-          </li>
-          <li>
-            <Link to="/studio">Studio preview</Link>
+            <Link to={contactHref()}>Send a message</Link>
           </li>
         </ul>
       </div>

@@ -42,7 +42,7 @@ export function Community() {
                 <Star /> Open to first-timers and lifelong movers alike
               </li>
               <li>
-                <Star /> Mat Pilates pop-ups announced on Instagram
+                <Star /> For performers, stage management, stagehands, and dressers
               </li>
               <li>
                 <Star /> The weekly schedule goes out to the email list every Thursday

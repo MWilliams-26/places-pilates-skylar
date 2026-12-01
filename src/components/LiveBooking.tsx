@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ErrorSummary, Field, Input, RadioCards, StatusMessage, ToggleGroup, type FormErrorItem } from '@mwilliams/ui';
 import { Link } from 'react-router-dom';
 import { checkoutUrl, packageUrl, TIMEZONE } from '../../server/acuity';
+import { contactHref } from '../content';
 import { Star } from './Brand';
 import { longDate, Ticket } from './Booking';
 
@@ -217,7 +218,7 @@ export function LiveBooking({ initialSlot }: { initialSlot?: string }) {
           <p className="box-office__aside">
             <Star />
             <span>
-              Looking for group reformer? <Link to="/contact">Get in touch</Link>.
+              Looking for group reformer? <Link to={contactHref('classes')}>Get in touch</Link>.
             </span>
           </p>
         ) : null}

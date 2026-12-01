@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { classAction, classFormats } from '../content';
+import { classFormats } from '../content';
 import { Highlighted, Note, Photo, Star } from '../components/Brand';
 import { ConceptImage, ScriptPage, TheatreMarquee } from '../components/Collage';
 import { BookBand } from '../components/Layout';
@@ -30,8 +30,8 @@ export function Home() {
               Find your <Highlighted>place.</Highlighted>
             </h1>
             <p className="hero__lede">
-              Reformer, mat, private, and virtual Pilates with Skylar Soehner, a dancer and certified Pilates instructor. Rooted in the performing arts, and open to anyone who wants to
-              move with intention.
+              Reformer and mat Pilates with Skylar Soehner, a dancer and certified Pilates instructor. Made for the theater community, and open
+              to anyone who wants to move with intention.
             </p>
             <div className="hero__actions">
               <Link to="/book" className="btn btn--brick btn--lg">
@@ -64,11 +64,11 @@ export function Home() {
         <dl className="glance wrap">
           <div>
             <dt>What</dt>
-            <dd>Reformer, mat, private &amp; virtual</dd>
+            <dd>Reformer &amp; mat classes</dd>
           </div>
           <div>
             <dt>Who</dt>
-            <dd>Performers, and everyone else</dd>
+            <dd>The theater community, and everyone else</dd>
           </div>
           <div>
             <dt>Where</dt>
@@ -137,7 +137,7 @@ export function Home() {
               </figure>
               <div>
                 <p className="kicker kicker--light">For performers</p>
-                <h3>Dancers, singers, actors, and crew.</h3>
+                <h3>Performers, stage managers, stagehands, and dressers.</h3>
                 <p>The conditioning behind the choreography, and the reset after it.</p>
               </div>
             </article>
@@ -164,7 +164,7 @@ export function Home() {
                 <Star /> On the program
               </p>
               <h2 id="program-title" className="section-title">
-                Four ways to take class
+                Five ways to take class
               </h2>
             </div>
             <Link to="/classes" className="text-link">
@@ -173,7 +173,7 @@ export function Home() {
           </div>
           <ul className="index-cards">
             {classFormats.map((c, i) => (
-              <li key={c.id} className="index-card" style={{ ['--tilt' as string]: `${[-1.2, 0.8, -0.6, 1][i]}deg` }}>
+              <li key={c.id} className="index-card" style={{ ['--tilt' as string]: `${[-1.2, 0.8, -0.6, 1, -0.8][i]}deg` }}>
                 <span className="index-card__tape" aria-hidden="true" />
                 <p className="index-card__meta">
                   <span>{c.kind}</span>
@@ -181,8 +181,8 @@ export function Home() {
                 </p>
                 <h3>{c.name}</h3>
                 <p>{c.summary}</p>
-                <Link to={classAction(c).href} className="index-card__link">
-                  {classAction(c).label} <span aria-hidden="true">→</span>
+                <Link to={`/classes#${c.id}`} className="index-card__link">
+                  About this class <span aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}
@@ -196,7 +196,7 @@ export function Home() {
             <ScriptPage className="founder-teaser__script" />
             <Photo
               src="/images/ig/skylar-portrait.webp"
-              alt="Skylar holding the binder for her company, For The Theatre Pilates LLC"
+              alt="Skylar holding the binder for her new company"
               variant="print"
               caption="Founding day"
               className="founder-teaser__photo"

@@ -24,8 +24,8 @@ npx wrangler versions upload   # preview URL, does not change production
 
 ## Where things live
 
-- `src/content.ts`: copy, class formats, provisional prices, feature switches (`features.studioInNav`)
+- `src/content.ts`: copy, class styles, memberships and packs, studio hours
 - `src/booking/provider.ts`: switches the Schedule page from the prototype to a platform embed or link in Phase 2
-- `src/pages/`: Home, About, Classes, Book (Schedule), Pricing, Community, Contact, Studio (preview at `/studio`)
+- `src/pages/`: Home, About, Classes, Book (Schedule), Pricing, Studio (visiting and instructor rentals), Community, Contact
 - `src/styles/`: brand tokens (`theme.css`) and site styles (`site.css`)
 - Engineering components (form fields, radio cards, chips, accordion, header with mobile menu, skip link) come from the pinned `@mwilliams/ui` package in `vendor/`

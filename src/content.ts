@@ -1,12 +1,13 @@
 /*
  * Site copy and data: draft copy for Skylar's review.
- * Facts come from Skylar's own public materials (see docs/RESEARCH.md).
+ * Facts come from Skylar's own public materials (see docs/RESEARCH.md) and
+ * the documents she shared on Google Drive in November 2026.
  * Anything unconfirmed is shown as a visible placeholder, never invented.
  */
 
 export const links = {
   instagram: 'https://www.instagram.com/placespilates/',
-  email: 'skylarnicolecreative@gmail.com',
+  email: 'placespilates@gmail.com',
 };
 
 /**
@@ -73,17 +74,27 @@ export const instagramPosts = [
   },
 ] as const;
 
-/** Feature switches for things that depend on Skylar's decisions. */
-export const features = {
-  /** Show the studio page in navigation once a space is secured. Until then it is a preview at /studio. */
-  studioInNav: false,
-};
+/**
+ * Contact form topics. The chosen topic starts the email subject, so Skylar
+ * sees what a message is about before she opens it. Link to one with
+ * contactHref('rental').
+ */
+export const contactTopics = [
+  { id: 'classes', label: 'Classes & memberships' },
+  { id: 'presale', label: 'Presale membership' },
+  { id: 'private', label: 'Private sessions' },
+  { id: 'rental', label: 'Renting the studio' },
+  { id: 'other', label: 'Something else' },
+] as const;
+
+export const contactHref = (topic?: (typeof contactTopics)[number]['id']) => `/contact${topic ? `?topic=${topic}` : ''}#message`;
 
 export const nav = [
   { label: 'About', href: '/about' },
   { label: 'Classes', href: '/classes' },
   { label: 'Schedule', href: '/book' },
   { label: 'Pricing', href: '/pricing' },
+  { label: 'Studio', href: '/studio' },
   { label: 'Community', href: '/community' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -91,87 +102,96 @@ export const nav = [
 export type ClassFormat = {
   id: string;
   name: string;
-  kind: 'Group' | 'Private' | 'Virtual';
-  /** As currently published; null when sources disagree or say nothing. */
+  kind: 'Reformer' | 'Mat';
+  /** null until Skylar confirms class lengths. */
   duration: string | null;
   summary: string;
   goodFor: string;
-  expect: string[];
 };
 
-/** Only private sessions are on Skylar's online calendar today; the other formats go through Contact. */
-export const classAction = (c: ClassFormat) =>
-  c.id === 'private' ? { href: '/book', label: `Book a ${c.name}` } : { href: '/contact', label: `Ask about ${c.name}` };
-
+/**
+ * The studio's class styles, from Skylar's "Class Memberships" doc (Drive, November 2026).
+ * Names are hers; summaries and "good for" are draft copy for her review.
+ */
 export const classFormats: ClassFormat[] = [
   {
-    id: 'group-reformer',
-    name: 'Group Reformer',
-    kind: 'Group',
-    duration: '50 min',
-    summary: 'A small-group class on the reformer. Springs, straps, and clear cueing build strength from the center out.',
-    goodFor: 'Building strength and control, with the support of the machine.',
-    expect: ['A full-body reformer session', 'Personal cueing in a small group', 'Modifications offered throughout'],
-  },
-  {
-    id: 'mat-pop-up',
-    name: 'Mat Pilates Pop-Up',
-    kind: 'Group',
+    id: 'reformer',
+    name: 'Reformer',
+    kind: 'Reformer',
     duration: null,
-    summary: 'Mat Pilates, popping up around the city. Core strength, control, and alignment, with no equipment needed.',
-    goodFor: 'Trying Pilates for the first time, or keeping it up between reformer classes.',
-    expect: ['Mat work, no machines', 'Dates and locations announced on Instagram'],
+    summary: 'The signature class: a full-body session on the reformer, with springs and straps building strength from the center out.',
+    goodFor: 'Anyone who wants a balanced, full-body Pilates class.',
   },
   {
-    id: 'private',
-    name: 'Private Session',
-    kind: 'Private',
+    id: 'restorative-reformer',
+    name: 'Restorative Reformer',
+    kind: 'Reformer',
     duration: null,
-    summary: 'One-on-one instruction tailored to your body, your goals, and your schedule.',
-    goodFor: 'A personal program, a specific goal, or your first time on a reformer.',
-    expect: ['A session built around you', 'Your pace, your focus'],
+    summary: 'A slower reformer class for mobility, stretching, and recovery.',
+    goodFor: 'Recovery days, heavy show weeks, and bodies that need a reset.',
   },
   {
-    id: 'virtual',
-    name: 'Virtual Session',
-    kind: 'Virtual',
-    duration: '1 hr',
-    summary: 'Pilates anywhere: a live session with Skylar from your living room, dressing room, or hotel room.',
-    goodFor: 'Performers on tour, busy weeks, and anyone outside New York.',
-    expect: ['Live, one-on-one online', 'Mat-based work you can do at home'],
+    id: 'reformer-strength',
+    name: 'Reformer Strength',
+    kind: 'Reformer',
+    duration: null,
+    summary: 'A reformer class with the focus on strength: heavier springs and more challenging sequences.',
+    goodFor: 'Building strength and stamina for the work your body does every day.',
+  },
+  {
+    id: 'mat-cardio',
+    name: 'Mat Cardio',
+    kind: 'Mat',
+    duration: null,
+    summary: 'Mat Pilates with the pace turned up, to get your heart rate going.',
+    goodFor: 'Stamina, and a sweat with no machines involved.',
+  },
+  {
+    id: 'classic-mat',
+    name: 'Classic Mat Pilates',
+    kind: 'Mat',
+    duration: null,
+    summary: 'The classical mat repertoire: core strength, control, and alignment.',
+    goodFor: 'Learning the foundations, or going back to them.',
   },
 ];
 
-/**
- * Current published rates, shown as provisional. They come from the studio's
- * current scheduler and differ from older listings (see docs/RESEARCH.md),
- * so none of them is final until Skylar confirms.
- */
-export const provisionalPricing = [
+export type Price = { name: string; price: string; note?: string };
+
+/** Studio memberships and packs, from Skylar's "Class Memberships" doc (Drive, November 2026). */
+export const pricing: { group: string; lede: string; items: Price[] }[] = [
   {
-    group: 'Group Reformer',
+    group: 'Presale membership',
+    lede: 'Limited time, before opening. Monthly, or pay in full for a year.',
     items: [
-      { name: 'Single class', price: '$25' },
-      { name: '4-class pack', price: '$100' },
-      { name: '8-class pack', price: '$184' },
-      { name: '12-class pack', price: '$240', note: 'No expiration' },
+      { name: '4 classes a month', price: '$132/mo', note: 'or $1,560 for the year ($130/mo)' },
+      { name: '8 classes a month', price: '$232/mo', note: 'or $2,748 for the year ($229/mo)' },
+      { name: 'Unlimited', price: '$299/mo', note: 'or $3,540 for the year ($295/mo)' },
     ],
   },
   {
-    group: 'Private sessions',
+    group: 'Membership',
+    lede: 'Regular monthly rates, once the studio opens.',
     items: [
-      { name: 'Single session', price: '$150' },
-      { name: '4-session pack', price: '$588' },
-      { name: '6-session pack', price: '$840' },
-      { name: '12-session pack', price: '$1,440' },
+      { name: '4 classes a month', price: '$140/mo' },
+      { name: '8 classes a month', price: '$264/mo' },
+      { name: 'Unlimited', price: '$330/mo' },
     ],
   },
   {
-    group: 'Programs & pop-ups',
+    group: 'Drop-ins & packs',
+    lede: 'Pay as you go, or save with a pack.',
     items: [
-      { name: 'Private program, 6 weeks (2×/week)', price: '$210/week' },
-      { name: 'Private program, 12 weeks (2×/week)', price: '$194/week' },
-      { name: 'Mat Pilates Pop-Up', price: '$15' },
+      { name: 'Intro offer', price: '2-for-1', note: 'One-time purchase' },
+      { name: 'Single class', price: '$50' },
+      { name: '5 classes', price: '$225' },
+      { name: '10 classes', price: '$400' },
+      { name: '25 classes', price: '$750' },
     ],
   },
 ];
+
+/** Studio facts, from Skylar's renter policies and rental agreement (Drive, November 2026). */
+export const studio = {
+  hours: '6am–10pm, 7 days a week',
+};

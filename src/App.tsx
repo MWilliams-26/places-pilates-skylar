@@ -1,7 +1,7 @@
 import { forwardRef, useLayoutEffect } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { LinkProvider, SiteHeader, useNavigationFocus, type LinkComponentProps } from '@mwilliams/ui';
-import { features, nav } from './content';
+import { nav } from './content';
 import { Wordmark } from './components/Brand';
 import { Footer } from './components/Layout';
 import { Home } from './pages/Home';
@@ -27,7 +27,7 @@ export default function App() {
       <SiteHeader
         className="site-header"
         brand={{ label: 'Places, Pilates', href: '/', logo: <Wordmark className="site-header__wordmark" /> }}
-        items={features.studioInNav ? [...nav, { label: 'Studio', href: '/studio' }] : nav}
+        items={nav}
         currentPath={location.pathname}
         actions={
           <Link to="/book" className="btn btn--brick">

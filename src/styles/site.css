@@ -881,6 +881,13 @@ em {
 .facts dd {
   margin: 0;
 }
+.facts__list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .facts--compact div {
   grid-template-columns: 6.5rem minmax(0, 1fr);
   padding: 0.55rem 0;
@@ -1176,6 +1183,18 @@ em {
 }
 .faq__list {
   --ui-font-sans: var(--pp-font-secondary);
+}
+.faq__inner {
+  max-width: 52rem;
+}
+.faq__inner .section-title {
+  margin-bottom: 1.5rem;
+}
+.contact__lede {
+  margin: 0.75rem 0 2rem;
+}
+.faq {
+  border-top: 1px solid var(--pp-burgundy);
 }
 .faq__list summary,
 .faq__list button {
@@ -1678,6 +1697,13 @@ em {
   font-size: 1.5rem;
   white-space: nowrap;
 }
+.rate-card__lede {
+  margin: -0.4rem 0 1rem;
+  font-size: 0.95rem;
+}
+.pricing__terms {
+  margin-top: 2rem;
+}
 .future-options {
   margin-top: 2.5rem;
   padding: 1.5rem;
@@ -1777,45 +1803,29 @@ em {
   gap: 0.6rem;
 }
 
-.preview-banner {
-  display: flex;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0.75rem var(--spacing-gutter);
-  background: var(--pp-gold);
-  color: var(--pp-burgundy);
-  font-size: 0.92rem;
-  font-weight: 600;
-  text-align: center;
-}
-.module-grid {
+.studio-visit__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+.rent {
+  border-top: 1px solid var(--pp-burgundy);
+}
+.rent__lede {
+  max-width: 40rem;
+  margin: 1rem 0 2.5rem;
+}
+.rent__terms {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+.rent .rate-card dd .placeholder {
+  font-family: var(--pp-font-secondary);
+  font-size: 0.9rem;
+}
+.rent__cta {
   margin: 2.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.module-grid li {
-  padding: 1.5rem;
-  border: 1.5px dashed rgb(87 19 16 / 0.4);
-}
-.module-grid__n {
-  font-family: var(--pp-font-display);
-  font-style: italic;
-  font-size: 1.3rem;
-  color: var(--pp-brick);
-}
-.module-grid h3 {
-  margin: 0.25rem 0 0.4rem;
-  font-family: var(--pp-font-display);
-  font-weight: 400;
-  font-size: 1.6rem;
-}
-.module-grid p {
-  margin: 0 0 1rem;
 }
 .interest {
   background: var(--pp-blush);
@@ -1841,9 +1851,7 @@ em {
   flex: 1 1 16rem;
 }
 @media (max-width: 860px) {
-  .module-grid {
-    grid-template-columns: 1fr;
-  }
+  .studio-visit__grid,
   .interest__grid {
     grid-template-columns: 1fr;
   }
@@ -2132,7 +2140,6 @@ html {
 :where(h1, h2, h3, p) em,
 .differences__n,
 .class-feature__no,
-.module-grid__n,
 .steps-list h3::before,
 .interview__list h3::before {
   font-style: normal;
@@ -2170,10 +2177,8 @@ html {
 .ticket__stub span,
 .day-chip__dow,
 .pricing__stamp,
-.preview-banner,
 .differences__n,
 .class-feature__no,
-.module-grid__n,
 .site-header nav a,
 .site-header [role='dialog'] a,
 .faq__list summary,

@@ -1,5 +1,5 @@
 import { Note, Photo, Star } from '../components/Brand';
-import { BookBand, PageHead, Placeholder } from '../components/Layout';
+import { BookBand, PageHead } from '../components/Layout';
 import { links } from '../content';
 
 const post = (id: string) => `https://www.instagram.com/p/${id}/`;
@@ -28,19 +28,19 @@ const story = [
     src: '/images/ig/story-dance.webp',
     alt: 'Young Skylar mid-leap in a split jump at a dance competition',
     title: 'Before Pilates, there was dance',
-    text: 'A competitive dancer from age 4 to 16, Skylar graduated high school a year early and moved to New York for school.',
+    text: 'A competition dancer from age 4, Skylar moved to New York at 16 to pursue dance, and graduated from AMDA’s dance conservatory program in 2017.',
   },
   {
     src: '/images/ig/skylar-on-reformer.webp',
     alt: 'Skylar in a standing split on a reformer',
     title: 'Every side of the studio',
-    text: 'Front desk, operations, general manager, then instructor: franchises, corporate gyms, boutique studios, privates, and group classes. She earned her first certification in 2023 and is still studying.',
+    text: 'A “survival job” at a New York gym introduced her to Pilates. She went from the front desk to management to instructing, in gyms, Pilates studios, and dance studios. Certified in mat Pilates in 2020 and comprehensively in 2023, she has taught full time ever since.',
   },
   {
     src: '/images/ig/story-performer-space.webp',
     alt: 'A dancer performing in a rehearsal studio under stage lights',
     title: 'A place for performers',
-    text: 'Teaching showed her the gap: performers need Pilates built around their bodies and their schedules. Places, Pilates is that space.',
+    text: 'After three years teaching hundreds of clients across the city, she noticed who was missing: the performers she’d been around her whole life. Group classes were too simple, ran at the wrong times, or didn’t target what performers need. Places, Pilates is for the whole theater community: performers, stage management, stagehands, dressers, any and all.',
   },
 ];
 
@@ -59,7 +59,7 @@ export function About() {
       <section className="section about" aria-labelledby="about-founder">
         <div className="wrap about__grid">
           <div className="about__media">
-            <Photo src="/images/ig/skylar-portrait.webp" alt="Skylar smiling, holding her For The Theatre Pilates LLC binder" variant="arch" />
+            <Photo src="/images/ig/skylar-portrait.webp" alt="Skylar smiling, holding the binder for her new company" variant="arch" />
             <Photo src="/images/ig/skylar-studio.webp" alt="Skylar in a reformer studio" variant="tape" className="about__media-second" />
             <Note arrow="up" className="about__note">
               founder &amp; instructor
@@ -91,22 +91,21 @@ export function About() {
               </div>
               <div>
                 <dt>Background</dt>
-                <dd>Competitive dancer, ages 4 to 16</dd>
+                <dd>Competition dancer; AMDA dance conservatory, class of 2017</dd>
               </div>
               <div>
                 <dt>Based in</dt>
                 <dd>New York City</dd>
               </div>
               <div>
-                <dt>Certification</dt>
+                <dt>Certifications</dt>
                 <dd>
-                  First certified in 2023 · <Placeholder>Program to confirm</Placeholder>
-                </dd>
-              </div>
-              <div>
-                <dt>Dance training &amp; credits</dt>
-                <dd>
-                  <Placeholder>To be supplied by Skylar</Placeholder>
+                  <ul className="facts__list">
+                    <li>Classical Mat Pilates, Equinox (2020)</li>
+                    <li>Comprehensive Pilates, Club Pilates (2023)</li>
+                    <li>Personal Training, NCSF (2025)</li>
+                    <li>Continuing education with Equinox Pilates and NASM: pre/postnatal Pilates, movement for hypermobility</li>
+                  </ul>
                 </dd>
               </div>
               <div>

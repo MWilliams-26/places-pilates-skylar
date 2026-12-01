@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
-import { classAction, classFormats } from '../content';
-import { Photo, Star } from '../components/Brand';
+import { classFormats } from '../content';
+import { Photo } from '../components/Brand';
 
 const photos = [
   { src: '/images/ig/skylar-reformer-room.webp', alt: 'Skylar between rows of reformers in a studio' },
   { src: '/images/ig/skylar-mat.webp', alt: 'Skylar teaching mat Pilates on the floor' },
   { src: '/images/ig/skylar-on-reformer.webp', alt: 'Skylar in a standing split on a reformer' },
   { src: '/images/ig/skylar-ball.webp', alt: 'Skylar holding a Pilates ball, ready to teach' },
+  { src: '/images/ig/skylar-mat-full.webp', alt: 'Skylar on the mat with both legs raised, mid-exercise' },
 ];
 import { BookBand, PageHead, Placeholder } from '../components/Layout';
 
@@ -17,17 +18,17 @@ export function Classes() {
         kicker="Classes"
         title={
           <>
-            Group, private, or virtual. <em>All of them welcome you.</em>
+            Five classes, <em>one studio.</em>
           </>
         }
-        lede="Every format works on the same things: strength from the center, control, and alignment. Pick the one that fits your body and your week."
+        lede="Reformer and mat classes for the whole theater community: performers, stage managers, stagehands, dressers, and anyone else who asks a lot of their body."
       />
 
       <section className="section class-list" aria-label="Class formats">
         <div className="wrap">
           {classFormats.map((c, i) => (
             <article key={c.id} id={c.id} className={`class-feature${i % 2 ? ' class-feature--flip' : ''}`} aria-labelledby={`${c.id}-title`}>
-              <Photo {...photos[i]} variant={(['tape', 'torn', 'arch', 'print'] as const)[i]} className="class-feature__photo" />
+              <Photo {...photos[i]} variant={(['tape', 'torn', 'arch', 'print', 'tape'] as const)[i]} className="class-feature__photo" />
               <div className="class-feature__copy">
                 <p className="class-feature__no">
                   No. {i + 1} · {c.kind}
@@ -48,20 +49,16 @@ export function Classes() {
                     </dd>
                   </div>
                   <div>
+                    <dt>Equipment</dt>
+                    <dd>{c.kind}</dd>
+                  </div>
+                  <div>
                     <dt>Good for</dt>
                     <dd>{c.goodFor}</dd>
                   </div>
                 </dl>
-                <h3 className="class-feature__subhead">What to expect</h3>
-                <ul className="star-list">
-                  {c.expect.map((e) => (
-                    <li key={e}>
-                      <Star /> {e}
-                    </li>
-                  ))}
-                </ul>
-                <Link to={classAction(c).href} className="btn btn--brick">
-                  {classAction(c).label}
+                <Link to="/pricing" className="btn btn--brick">
+                  See memberships
                 </Link>
               </div>
             </article>
@@ -86,7 +83,7 @@ export function Classes() {
             <li>
               <h3>Arrive and take your place</h3>
               <p>
-                <Placeholder>Arrival time, what to wear, and grip-sock policy to confirm</Placeholder>
+                Places is a shoes-off studio. <Placeholder>Arrival time, what to wear, and grip-sock policy to confirm</Placeholder>
               </p>
             </li>
           </ol>
