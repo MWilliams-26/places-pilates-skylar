@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { bookingProvider } from '../booking/provider';
 import { Booking } from '../components/Booking';
 import { LiveBooking, Packages } from '../components/LiveBooking';
+import { MomenceSchedule } from '../components/MomenceSchedule';
 import { Star } from '../components/Brand';
 import { PageHead } from '../components/Layout';
 
@@ -39,7 +40,11 @@ export function Book() {
             <ol className="steps-list steps-list--stacked">
               <li>
                 <h3>Choose a session</h3>
-                <p>Pick what you’d like to book. Packs to save per class are below.</p>
+                <p>
+                  {bookingProvider.kind === 'momence'
+                    ? 'Pick a class from the schedule. Memberships and packs are on the Pricing page.'
+                    : 'Pick what you’d like to book. Packs to save per class are below.'}
+                </p>
               </li>
               <li>
                 <h3>Pick a time</h3>
@@ -53,7 +58,14 @@ export function Book() {
           </aside>
 
           <div className="book__main">
-            {bookingProvider.kind === 'live' ? (
+            {bookingProvider.kind === 'momence' ? (
+              <>
+                <p className="tag">
+                  <Star /> Live schedule · Momence
+                </p>
+                <MomenceSchedule hostId={bookingProvider.hostId} />
+              </>
+            ) : bookingProvider.kind === 'live' ? (
               <>
                 <p className="tag">
                   <Star /> Live booking · Skylar’s calendar

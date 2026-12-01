@@ -25,7 +25,7 @@ npx wrangler versions upload   # preview URL, does not change production
 ## Where things live
 
 - `src/content.ts`: copy, class styles, memberships and packs, studio hours
-- `src/booking/provider.ts`: switches the Schedule page from the prototype to a platform embed or link in Phase 2
+- `src/booking/provider.ts`: chooses what the Schedule page shows: Skylar's Momence schedule (set `hostId`), live Acuity booking, the prototype, or an embed or link
 - `src/pages/`: Home, About, Classes, Book (Schedule), Pricing, Studio (visiting and instructor rentals), Community, Contact
 - `src/styles/`: brand tokens (`theme.css`) and site styles (`site.css`)
 - Engineering components (form fields, radio cards, chips, accordion, header with mobile menu, skip link) come from the pinned `@mwilliams/ui` package in `vendor/`

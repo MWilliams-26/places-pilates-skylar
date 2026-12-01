@@ -4,6 +4,7 @@ import { contactHref, links, nav } from '../content';
 import { Monogram, Star, Wordmark } from './Brand';
 import { Newspaper } from './Collage';
 import { useOpenSlots } from './LiveBooking';
+import { bookingProvider } from '../booking/provider';
 
 /** Masthead for inner pages: a magazine-style section title. */
 export function PageHead({ kicker, title, lede, children }: { kicker: string; title: ReactNode; lede?: ReactNode; children?: ReactNode }) {
@@ -24,7 +25,8 @@ export function PageHead({ kicker, title, lede, children }: { kicker: string; ti
 
 /** The closing call to action on every page: the theatre seats, and a front page announcing her next open times. */
 export function BookBand({ title = 'Take your place.' }: { title?: ReactNode }) {
-  const { service, slots } = useOpenSlots(3);
+  // Open times come from Acuity; with another booking provider the paper skips them.
+  const { service, slots } = useOpenSlots(3, bookingProvider.kind === 'live');
   return (
     <section className="book-band" aria-labelledby="book-band-title">
       <picture className="book-band__backdrop" aria-hidden="true">
@@ -44,7 +46,7 @@ export function BookBand({ title = 'Take your place.' }: { title?: ReactNode }) 
           <Link to="/book" className="btn btn--blush btn--lg">
             Book a session
           </Link>
-          <Link to="/book#packs-title" className="btn btn--ghost btn--lg">
+          <Link to={bookingProvider.kind === 'live' ? '/book#packs-title' : '/pricing'} className="btn btn--ghost btn--lg">
             See class packs
           </Link>
         </div>

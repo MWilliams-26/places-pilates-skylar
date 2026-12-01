@@ -1612,6 +1612,16 @@ em {
   min-height: 48rem;
   border: 0;
 }
+/* Momence's schedule plugin reads its palette from body's computed style */
+body {
+  --momenceColorBackground: #ffffff;
+  --momenceColorPrimary: #a72913;
+  --momenceColorBlack: #571310;
+  --momence-font-family: var(--pp-font-secondary);
+}
+.momence-schedule {
+  min-height: 24rem;
+}
 @media (max-width: 960px) {
   .book__aside {
     position: static;

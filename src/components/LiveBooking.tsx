@@ -28,9 +28,10 @@ export const slotLabel = (iso: string) =>
   `${new Date(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: TIMEZONE })} · ${clock(iso)}`;
 
 /** The next open times for Skylar's first bookable session, for teasers like the newspaper. */
-export function useOpenSlots(count: number) {
-  const [state, setState] = useState<{ service?: Service; slots: string[] | null }>({ slots: null });
+export function useOpenSlots(count: number, enabled = true) {
+  const [state, setState] = useState<{ service?: Service; slots: string[] | null }>({ slots: enabled ? null : [] });
   useEffect(() => {
+    if (!enabled) return;
     let live = true;
     (async () => {
       const catalog: { services: Service[] } = await (await fetch('/api/acuity/catalog')).json();
@@ -44,7 +45,7 @@ export function useOpenSlots(count: number) {
     return () => {
       live = false;
     };
-  }, [count]);
+  }, [count, enabled]);
   return state;
 }
 
