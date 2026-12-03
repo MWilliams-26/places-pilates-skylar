@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Accordion, ContactForm, type FormAdapter } from '@mwilliams/ui';
 import { Link, useSearchParams } from 'react-router-dom';
 import { contactTopics, links, studio } from '../content';
-import { Note, Photo, Star } from '../components/Brand';
+import { Frame, Note, Star } from '../components/Brand';
 import { PageHead, Placeholder } from '../components/Layout';
 
 const faqs = [
@@ -143,7 +143,7 @@ export function Contact() {
             />
           </div>
           <aside className="contact-card" aria-labelledby="contact-title">
-            <Photo src="/images/ig/skylar-portrait.webp" alt="Skylar Soehner, smiling" variant="print" className="contact-card__photo" />
+            <Frame label="Skylar’s approved contact portrait" variant="print" className="contact-card__photo" />
             <h2 id="contact-title" className="live-booking__title">
               Other ways to connect
             </h2>

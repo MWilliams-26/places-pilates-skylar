@@ -2,8 +2,6 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { contactHref, links, nav } from '../content';
 import { Monogram, Star, Wordmark } from './Brand';
-import { Newspaper } from './Collage';
-import { useOpenSlots } from './LiveBooking';
 import { bookingProvider } from '../booking/provider';
 
 /** Masthead for inner pages: a magazine-style section title. */
@@ -23,31 +21,31 @@ export function PageHead({ kicker, title, lede, children }: { kicker: string; ti
   );
 }
 
-/** The closing call to action on every page: the theatre seats, and a front page announcing her next open times. */
+/** A direct invitation to move, with theatre atmosphere and clear next steps. */
 export function BookBand({ title = 'Take your place.' }: { title?: ReactNode }) {
-  // Open times come from Acuity; with another booking provider the paper skips them.
-  const { service, slots } = useOpenSlots(3, bookingProvider.kind === 'live');
   return (
     <section className="book-band" aria-labelledby="book-band-title">
       <picture className="book-band__backdrop" aria-hidden="true">
         <source media="(max-width: 700px)" srcSet="/images/concept-theatre-seats-sm.webp" />
-        <img src="/images/concept-theatre-seats.webp" alt="" width={1800} height={1013} loading="lazy" />
+        <img src="/images/concept-theatre-seats.webp" alt="" width={1672} height={941} loading="lazy" />
       </picture>
       <div className="wrap book-band__inner">
         <div className="book-band__copy">
-          <p className="kicker kicker--light">This is your call to places</p>
+          <p className="kicker kicker--light">Pilates for the performer. A place for everyone.</p>
           <h2 id="book-band-title" className="book-band__title">
             {title}
           </h2>
-          <p className="book-band__lede">Every open spot on Skylar’s calendar, booked in under a minute.</p>
+          <p className="book-band__lede">From the rehearsal room to your everyday routine. Make time to move with intention.</p>
         </div>
-        <Newspaper service={service} slots={slots} />
         <div className="book-band__actions">
           <Link to="/book" className="btn btn--blush btn--lg">
-            Book a session
+            Explore the schedule <span aria-hidden="true">↗</span>
           </Link>
           <Link to={bookingProvider.kind === 'live' ? '/book#packs-title' : '/pricing'} className="btn btn--ghost btn--lg">
-            See class packs
+            Memberships &amp; class packs
+          </Link>
+          <Link to={contactHref()} className="book-band__question">
+            New to Places? Ask us a question <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>

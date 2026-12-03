@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { classFormats } from '../content';
-import { Highlighted, Note, Photo, Star } from '../components/Brand';
+import { Frame, Highlighted, Note, Photo, Star } from '../components/Brand';
 import { ConceptImage, ScriptPage, TheatreMarquee } from '../components/Collage';
 import { BookBand } from '../components/Layout';
 
@@ -11,10 +11,10 @@ const differences = [
 ];
 
 const companyPhotos = [
-  { src: '/images/ig/skylar-studio-tower.webp', alt: 'Skylar by the tower reformer, ready for class' },
-  { src: '/images/ig/post-midday-movement.webp', alt: 'Skylar at the barre: midday movement between clients and classes' },
-  { src: '/images/ig/skylar-reformer-room.webp', alt: 'Skylar between rows of reformers' },
-  { src: '/images/ig/post-day-in-life.webp', alt: 'A day in the life of a freelance Pilates instructor in NYC' },
+  'Skylar teaching on the reformer',
+  'Movement between classes',
+  'The studio and equipment',
+  'A day teaching Pilates',
 ];
 
 export function Home() {
@@ -132,8 +132,10 @@ export function Home() {
           <div className="audience__grid">
             <article className="audience-card audience-card--burgundy">
               <figure className="audience-card__media">
-                <img src="/images/stock-performers.webp" alt="Dancers rehearsing together in a studio" width={1000} height={625} loading="lazy" />
-                <figcaption className="concept__tag concept__tag--end">Stock photo</figcaption>
+                <div className="frame__image">
+                  <Star className="frame__star" />
+                </div>
+                <figcaption className="concept__tag concept__tag--end">Photo to come: performers training together</figcaption>
               </figure>
               <div>
                 <p className="kicker kicker--light">For performers</p>
@@ -194,11 +196,9 @@ export function Home() {
         <div className="wrap founder-teaser__grid">
           <div className="founder-teaser__media">
             <ScriptPage className="founder-teaser__script" />
-            <Photo
-              src="/images/ig/skylar-portrait.webp"
-              alt="Skylar holding the binder for her new company"
+            <Frame
+              label="Skylar’s approved founder portrait"
               variant="print"
-              caption="Founding day"
               className="founder-teaser__photo"
             />
           </div>
@@ -238,9 +238,9 @@ export function Home() {
           </p>
         </div>
         <ul className="company__strip" aria-label="Photos from @placespilates">
-          {companyPhotos.map((p, i) => (
-            <li key={p.src} style={{ ['--tilt' as string]: `${[-2, 1.5, -1, 2][i]}deg` }}>
-              <Photo src={p.src} alt={p.alt} variant={i % 2 ? 'tape' : 'print'} />
+          {companyPhotos.map((label, i) => (
+            <li key={label} style={{ ['--tilt' as string]: `${[-2, 1.5, -1, 2][i]}deg` }}>
+              <Frame label={label} variant={i % 2 ? 'tape' : 'print'} />
             </li>
           ))}
         </ul>

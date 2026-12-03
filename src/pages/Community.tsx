@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { instagramPosts, links } from '../content';
-import { Monogram, Note, Photo, Star } from '../components/Brand';
+import { Frame, Monogram, Note, Star } from '../components/Brand';
 import { BookBand, PageHead } from '../components/Layout';
 
 const kindLabel = { photo: 'Photo', carousel: 'Carousel', reel: 'Reel' } as const;
@@ -21,8 +21,8 @@ export function Community() {
       <section className="section community" aria-labelledby="company-class">
         <div className="wrap community__grid">
           <div className="community__collage">
-            <Photo src="/images/ig/skylar-studio-peace.webp" alt="Skylar throwing a peace sign in the studio" variant="print" className="community__photo-a" />
-            <Photo src="/images/ig/skylar-studio-tee.webp" alt="Skylar in the studio with a green juice" variant="tape" className="community__photo-b" />
+            <Frame label="Skylar with the Places community" variant="print" className="community__photo-a" />
+            <Frame label="A class moving together" variant="tape" className="community__photo-b" />
             <Note arrow="down" className="community__note">
               like company class
             </Note>
@@ -73,7 +73,7 @@ export function Community() {
           <div className="phone" aria-hidden="true">
             <div className="phone__screen">
               <div className="phone__profile">
-                <img src="/images/ig/skylar-portrait.webp" alt="" width={800} height={1000} />
+                <img src="/brand/places-pilates-monogram.svg" alt="" width={573} height={826} />
                 <div>
                   <strong>placespilates</strong>
                   <span>Pilates for the Performer 🪩</span>
@@ -82,7 +82,11 @@ export function Community() {
               </div>
               <div className="phone__grid">
                 {instagramPosts.slice(0, 6).map((p) => (
-                  <img key={p.id} src={p.image} alt="" width={700} height={875} loading="lazy" />
+                  p.image ? (
+                    <img key={p.id} src={p.image} alt="" width={700} height={875} loading="lazy" />
+                  ) : (
+                    <span key={p.id} className="phone__placeholder">Photo to come</span>
+                  )
                 ))}
               </div>
             </div>
@@ -93,13 +97,17 @@ export function Community() {
         <ul className="wrap feed__grid" aria-label="Recent posts from @placespilates">
           {instagramPosts.slice(0, 4).map((p, i) => (
             <li key={p.id} style={{ ['--tilt' as string]: `${[-1.5, 1, -0.5, 1.5][i % 4]}deg` }}>
-              <a href={`https://www.instagram.com/p/${p.id}/`} rel="noopener" className="post-card">
-                <span className="post-card__image">
-                  <img src={p.image} alt={p.alt} width={700} height={875} loading="lazy" decoding="async" />
-                  <span className="post-card__kind">{kindLabel[p.kind]}</span>
-                </span>
-                <span className="post-card__caption">{p.caption}</span>
-              </a>
+              {p.image ? (
+                <a href={`https://www.instagram.com/p/${p.id}/`} rel="noopener" className="post-card">
+                  <span className="post-card__image">
+                    <img src={p.image} alt={p.alt} width={700} height={875} loading="lazy" decoding="async" />
+                    <span className="post-card__kind">{kindLabel[p.kind]}</span>
+                  </span>
+                  <span className="post-card__caption">{p.caption}</span>
+                </a>
+              ) : (
+                <Frame label={p.alt} variant="print" />
+              )}
             </li>
           ))}
         </ul>

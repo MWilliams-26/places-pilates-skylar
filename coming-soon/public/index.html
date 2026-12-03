@@ -3,12 +3,41 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Places, Pilates — Opening soon in New York City</title>
-    <meta name="description" content="Places, Pilates is a Pilates studio for the theater community, opening soon in New York City." />
-    <meta property="og:title" content="Places, Pilates — Opening soon" />
-    <meta property="og:description" content="A Pilates studio for the theater community, opening soon in New York City." />
+    <title>Places, Pilates | NYC Pilates Studio — Opening Soon</title>
+    <meta name="description" content="Places, Pilates is a Pilates studio for the theater community and beyond, opening soon in New York City. Follow @placespilates for updates." />
+    <link rel="canonical" href="https://placespilates.com/" />
+    <meta property="og:title" content="Places, Pilates | NYC Pilates Studio — Opening Soon" />
+    <meta property="og:description" content="Places, Pilates is a Pilates studio for the theater community and beyond, opening soon in New York City. Follow @placespilates for updates." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://placespilates.com/" />
+    <meta property="og:site_name" content="Places, Pilates" />
+    <meta property="og:locale" content="en_US" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://placespilates.com/#organization",
+            "name": "Places, Pilates",
+            "alternateName": "Places Pilates",
+            "url": "https://placespilates.com/",
+            "description": "A Pilates studio for the theater community and beyond, opening soon in New York City.",
+            "logo": "https://placespilates.com/brand/places-pilates-wordmark.svg",
+            "sameAs": ["https://www.instagram.com/placespilates/"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://placespilates.com/#website",
+            "name": "Places, Pilates",
+            "alternateName": "Places Pilates",
+            "url": "https://placespilates.com/",
+            "inLanguage": "en-US",
+            "publisher": { "@id": "https://placespilates.com/#organization" }
+          }
+        ]
+      }
+    </script>
     <meta name="theme-color" content="#fcd3c5" />
     <link rel="icon" type="image/svg+xml" href="/brand/places-pilates-monogram.svg" />
     <link rel="preload" href="/fonts/choret-fudyng-regular.woff2" as="font" type="font/woff2" crossorigin />
@@ -64,8 +93,10 @@
         margin: 0;
         filter: drop-shadow(0 0 60px rgb(232 175 89 / 0.35)) drop-shadow(0 30px 40px rgb(0 0 0 / 0.45));
       }
+      .marquee picture { display: block; }
       .marquee__photo { display: block; width: 100%; height: auto; }
       .lit { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .lit img { display: block; width: 100%; height: 100%; }
       .lit--crest { clip-path: inset(0 0 72% 0); }
       .lit--left { clip-path: inset(28% 84% 22% 0); }
       .lit--right { clip-path: inset(28% 0 22% 84%); }
@@ -217,11 +248,27 @@
         @keyframes rise { from { opacity: 0; translate: 0 0.75rem; } }
       }
       @media (max-width: 560px) {
-        /* The whole sign, edge to edge, with all three pieces of lettering packed tighter */
+        /* The deeper mobile panel adds 192px without stretching the crest or canopy. */
         main { padding-inline: 0.75rem; }
-        .marquee__face { gap: 2cqw; padding: 0 2cqw; }
-        .wordmark { height: 15cqw; }
-        .board { font-size: 4.3cqw; letter-spacing: 0.02em; }
+        .marquee__photo { aspect-ratio: 1400 / 752; }
+        .lit--crest { clip-path: inset(0 0 79.15% 0); }
+        .lit--left { clip-path: inset(20.85% 84% 16.38% 0); }
+        .lit--right { clip-path: inset(20.85% 0 16.38% 84%); }
+        .lit--board { clip-path: inset(20.85% 16% 16.38% 16%); }
+        .lit--canopy { clip-path: inset(83.62% 0 0 0); }
+        .marquee__face {
+          top: 27.61%;
+          height: 52.11%;
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto auto;
+          justify-items: center;
+          align-content: center;
+          gap: 2cqw;
+          padding: 0 2cqw;
+        }
+        .wordmark { height: 22cqw; }
+        .board { font-size: 4.3cqw; line-height: 1; letter-spacing: 0.08em; }
+        .board br { display: none; }
         .calls { gap: 0.5rem 0.9rem; font-size: 0.68rem; letter-spacing: 0.14em; }
         footer { justify-content: center; text-align: center; }
       }
@@ -231,17 +278,35 @@
     <main>
       <div class="stage">
         <div class="marquee">
-          <img class="marquee__photo" src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" fetchpriority="high" />
+          <picture>
+            <source media="(max-width: 560px)" srcset="/images/concept-theatre-marquee-mobile.webp" width="1400" height="752" />
+            <img class="marquee__photo" src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" fetchpriority="high" />
+          </picture>
           <!-- The same photo, lit, once per section of bulbs; together they cover the whole sign -->
-          <img class="lit lit--board" src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
-          <img class="lit lit--left" src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
-          <img class="lit lit--canopy" src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
-          <img class="lit lit--right" src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
-          <img class="lit lit--crest" src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
+          <picture class="lit lit--board">
+            <source media="(max-width: 560px)" srcset="/images/concept-theatre-marquee-mobile.webp" width="1400" height="752" />
+            <img src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
+          </picture>
+          <picture class="lit lit--left">
+            <source media="(max-width: 560px)" srcset="/images/concept-theatre-marquee-mobile.webp" width="1400" height="752" />
+            <img src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
+          </picture>
+          <picture class="lit lit--canopy">
+            <source media="(max-width: 560px)" srcset="/images/concept-theatre-marquee-mobile.webp" width="1400" height="752" />
+            <img src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
+          </picture>
+          <picture class="lit lit--right">
+            <source media="(max-width: 560px)" srcset="/images/concept-theatre-marquee-mobile.webp" width="1400" height="752" />
+            <img src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
+          </picture>
+          <picture class="lit lit--crest">
+            <source media="(max-width: 560px)" srcset="/images/concept-theatre-marquee-mobile.webp" width="1400" height="752" />
+            <img src="/images/concept-theatre-marquee.webp" alt="" width="1400" height="560" />
+          </picture>
           <div class="marquee__face">
-            <p class="board">Coming<br />soon</p>
+            <p class="board">Coming <br />soon</p>
             <h1><img class="wordmark" src="/brand/places-pilates-wordmark.svg" alt="Places, Pilates" width="3540" height="1356" /></h1>
-            <p class="board">Starring<br />you</p>
+            <p class="board">Starring <br />you</p>
           </div>
         </div>
         <ol class="calls" aria-label="Calls before the curtain">

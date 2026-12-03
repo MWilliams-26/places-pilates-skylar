@@ -1,11 +1,9 @@
 import type { CSSProperties } from 'react';
-import { Link } from 'react-router-dom';
-import { slotLabel } from './LiveBooking';
 import { Monogram, Wordmark } from './Brand';
 
 /**
- * Collage pieces drawn from the mood board. The marquee, script page, and
- * newspaper are built in HTML so their words stay real text. Photographic
+ * Collage pieces drawn from the mood board. The marquee and script page
+ * are built in HTML so their words stay real text. Photographic
  * cutouts are generated concept stand-ins, always tagged as such, until
  * Places photography replaces them (docs/ASSETS.md).
  */
@@ -86,60 +84,5 @@ export function ScriptPage({ className = '' }: { className?: string }) {
         All bodies welcome
       </p>
     </div>
-  );
-}
-
-/**
- * The closing call to action as a real front page: a photographed newspaper
- * (generated blank sheet) printed with live copy, Skylar's photo, and her next
- * open times from Acuity.
- */
-export function Newspaper({ slots, service }: { slots: string[] | null; service?: { name: string; duration: number; price: string } }) {
-  return (
-    <article className="paper" aria-labelledby="paper-headline">
-      <p className="paper__dateline">
-        <span>Vol. I · No. 1</span>
-        <span>New York</span>
-        <span>Late edition</span>
-      </p>
-      <p className="paper__masthead">The Daily Call</p>
-      <h3 id="paper-headline" className="paper__headline">
-        Places, everyone!
-      </h3>
-      <p className="paper__deck">Dancer turned instructor Skylar Soehner opens her calendar to performers, and everyone else.</p>
-      <div className="paper__cols">
-        <figure className="paper__photo">
-          <img src="/images/ig/newsprint-skylar.webp" alt="Skylar Soehner in a standing split on a reformer" width={335} height={419} loading="lazy" />
-          <figcaption>Skylar Soehner, on the reformer.</figcaption>
-        </figure>
-        <div className="paper__booking">
-          <p className="paper__box-title">Now booking</p>
-          {service ? (
-            <p className="paper__box-meta">
-              {service.name} · {service.duration} min · ${Number(service.price).toFixed(0)}
-            </p>
-          ) : null}
-          {slots === null ? (
-            <p className="paper__box-meta">Checking Skylar’s calendar…</p>
-          ) : slots.length ? (
-            <ul className="paper__slots" aria-label="Next open times">
-              {slots.map((slot) => (
-                <li key={slot}>
-                  <Link to={`/book?slot=${encodeURIComponent(slot)}`}>
-                    {slotLabel(slot)}
-                    <span className="sr-only">, book this time</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="paper__box-meta">New times are posted every Thursday.</p>
-          )}
-          <Link to="/book" className="paper__more">
-            Every open time <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-      </div>
-    </article>
   );
 }

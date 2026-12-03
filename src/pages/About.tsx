@@ -1,4 +1,4 @@
-import { Note, Photo, Star } from '../components/Brand';
+import { Frame, Note, Photo, Star } from '../components/Brand';
 import { BookBand, PageHead } from '../components/Layout';
 import { links } from '../content';
 
@@ -59,8 +59,8 @@ export function About() {
       <section className="section about" aria-labelledby="about-founder">
         <div className="wrap about__grid">
           <div className="about__media">
-            <Photo src="/images/ig/skylar-portrait.webp" alt="Skylar smiling, holding the binder for her new company" variant="arch" />
-            <Photo src="/images/ig/skylar-studio.webp" alt="Skylar in a reformer studio" variant="tape" className="about__media-second" />
+            <Frame label="Skylar’s approved founder portrait" variant="arch" />
+            <Frame label="Skylar teaching in the studio" variant="tape" className="about__media-second" />
             <Note arrow="up" className="about__note">
               founder &amp; instructor
             </Note>

@@ -24,30 +24,6 @@ const clock = (iso: string) => new Date(iso).toLocaleTimeString('en-US', { hour:
 const dayOf = (key: string) => new Date(`${key}T12:00:00`);
 const money = (price: string) => `$${Number(price).toFixed(0)}`;
 const nyDay = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: TIMEZONE });
-export const slotLabel = (iso: string) =>
-  `${new Date(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: TIMEZONE })} · ${clock(iso)}`;
-
-/** The next open times for Skylar's first bookable session, for teasers like the newspaper. */
-export function useOpenSlots(count: number, enabled = true) {
-  const [state, setState] = useState<{ service?: Service; slots: string[] | null }>({ slots: enabled ? null : [] });
-  useEffect(() => {
-    if (!enabled) return;
-    let live = true;
-    (async () => {
-      const catalog: { services: Service[] } = await (await fetch('/api/acuity/catalog')).json();
-      const service = catalog.services[0];
-      if (!service) return live && setState({ slots: [] });
-      const query = new URLSearchParams({ appointmentTypeId: String(service.id), calendarId: String(service.calendarIDs[0]), startDate: todayInNewYork() });
-      const days: Record<string, Slot[]> = await (await fetch(`/api/acuity/times?${query}`)).json();
-      const slots = Object.values(days).flat().map((s) => s.time).slice(0, count);
-      if (live) setState({ service, slots });
-    })().catch(() => live && setState({ slots: [] }));
-    return () => {
-      live = false;
-    };
-  }, [count, enabled]);
-  return state;
-}
 
 /**
  * Booking in the site's own design, on Skylar's live Acuity data: real
@@ -81,7 +57,7 @@ export function LiveBooking({ initialSlot }: { initialSlot?: string }) {
       .then((data: { services: Service[] }) => {
         setServices(data.services);
         if (data.services.length === 1) setServiceId(String(data.services[0].id));
-        // A time picked elsewhere (the newspaper's "Now booking") opens on the time step with it selected.
+        // A linked time opens on the time step with it selected.
         if (data.services.length && initialSlot && !Number.isNaN(Date.parse(initialSlot))) {
           setServiceId(String(data.services[0].id));
           setDayKey(nyDay(initialSlot));

@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { classFormats } from '../content';
-import { Photo } from '../components/Brand';
+import { Frame, Photo } from '../components/Brand';
 
 const photos = [
-  { src: '/images/ig/skylar-reformer-room.webp', alt: 'Skylar between rows of reformers in a studio' },
+  null,
   { src: '/images/ig/skylar-mat.webp', alt: 'Skylar teaching mat Pilates on the floor' },
   { src: '/images/ig/skylar-on-reformer.webp', alt: 'Skylar in a standing split on a reformer' },
   { src: '/images/ig/skylar-ball.webp', alt: 'Skylar holding a Pilates ball, ready to teach' },
@@ -28,7 +28,11 @@ export function Classes() {
         <div className="wrap">
           {classFormats.map((c, i) => (
             <article key={c.id} id={c.id} className={`class-feature${i % 2 ? ' class-feature--flip' : ''}`} aria-labelledby={`${c.id}-title`}>
-              <Photo {...photos[i]} variant={(['tape', 'torn', 'arch', 'print', 'tape'] as const)[i]} className="class-feature__photo" />
+              {photos[i] ? (
+                <Photo {...photos[i]} variant={(['tape', 'torn', 'arch', 'print', 'tape'] as const)[i]} className="class-feature__photo" />
+              ) : (
+                <Frame label="Skylar teaching a reformer class" variant="tape" className="class-feature__photo" />
+              )}
               <div className="class-feature__copy">
                 <p className="class-feature__no">
                   No. {i + 1} · {c.kind}
